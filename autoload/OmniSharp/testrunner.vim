@@ -207,7 +207,12 @@ function! OmniSharp#testrunner#Navigate() abort
     endif
   endfor
   if bufnr() != bufnr
-    execute 'aboveleft split' filename
+    if winnr('$') == 1 || !&hidden
+      execute 'aboveleft split' filename
+    else
+      wincmd p
+      execute 'edit' filename
+    endif
   endif
   if lnum != -1
     call cursor(lnum, max([col, 0]))
