@@ -151,11 +151,9 @@ function! OmniSharp#util#GetStartCmd(solution_file) abort
     let s:server_path = g:OmniSharp_server_path
   else
     let parts = [OmniSharp#util#ServerDir()]
-    if g:OmniSharp_server_use_net6 && !has('win32')
+    if !has('win32')
       let parts += ['OmniSharp']
-    elseif has('win32')
-    \ || g:OmniSharp_translate_cygwin_wsl
-    \ || g:OmniSharp_server_use_mono
+    elseif has('win32') || g:OmniSharp_translate_cygwin_wsl
       let parts += ['OmniSharp.exe']
     else
       let parts += ['run']
@@ -183,11 +181,6 @@ function! OmniSharp#util#GetStartCmd(solution_file) abort
 
   if g:OmniSharp_loglevel !=? 'info' && g:OmniSharp_loglevel !=? 'none'
     let command += ['-l', g:OmniSharp_loglevel]
-  endif
-
-  if !has('win32') && !s:is_cygwin() && g:OmniSharp_server_use_mono && !g:OmniSharp_server_use_net6
-    let command = insert(command, '--assembly-loader=strict')
-    let command = insert(command, 'mono')
   endif
 
   " Enforce OmniSharp server use utf-8 encoding.

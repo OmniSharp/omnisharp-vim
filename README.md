@@ -132,25 +132,6 @@ The automatic installation script for cygwin downloads the *Windows* OmniSharp-r
 
 **Note:** The Windows stdio server unfortunately does not work from cygwin, so when cygwin is detected (`has('win32unix')`) the HTTP server is used by default.
 
-#### Linux and MacOS
-The default version of OmniSharp-roslyn requires `mono` on Linux and MacOS.
-The roslyn server [releases](https://github.com/OmniSharp/omnisharp-roslyn/releases) come with an embedded `mono`, but this can be overridden to use the installed `mono` by setting `g:OmniSharp_server_use_mono` in your vimrc.
-See [The Mono Project](https://www.mono-project.com/download/stable/) for installation details.
-
-```vim
-    let g:OmniSharp_server_use_mono = 1
-```
-
-Any time `g:OmniSharp_server_use_mono` is modified, the server needs to be re-installed with `:OmniSharpInstall`.
-
-#### Native net6.0
-From version 1.38.0 of OmniSharp-roslyn, a dotnet native net6.0 server version is available.
-To use this version, set `g:OmniSharp_server_use_net6` in your vimrc before installing the server.
-
-```vim
-    let g:OmniSharp_server_use_net6 = 1
-```
-
 ##### libuv
 For the HTTP server, OmniSharp-Roslyn also requires [libuv](http://libuv.org/) on Linux and Mac. This is typically a simple install step, e.g. `brew install libuv` on Mac, `apt-get install libuv1-dev` on debian/Ubuntu, `pacman -S libuv` on arch linux, `dnf install libuv libuv-devel` on Fedora/CentOS, etc.
 
