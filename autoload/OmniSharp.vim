@@ -494,6 +494,7 @@ function! s:FindSolutionsFiles(bufnr) abort
 
   while dir !=# lastfolder
     let solution_files += s:globpath(dir, '*.sln')
+    let solution_files += s:globpath(dir, '*.slnx')
 
     call filter(solution_files, 'filereadable(v:val)')
 
