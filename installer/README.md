@@ -17,7 +17,6 @@ _Works on: Linux, Apple macOS, Cygwin and Windows Subsystem for Linux._
 | `-v VERSION` | Version number of the server to install (defaults to the latest verison).                   |
 | `-l PATH`    | Location to install the server to (defaults to `$HOME/.omnisharp/`).                        |
 | `-H`         | Install the HTTP variant of the server (if not given, the stdio variant will be installed). |
-| `-M`         | Use the system Mono installation rather than the one packaged with OmniSharp-Roslyn.        |
 | `-u`         | Display simple usage information.                                                           |
 | `-h`         | Display this help message.                                                                  |
 

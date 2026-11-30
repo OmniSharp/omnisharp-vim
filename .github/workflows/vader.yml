@@ -34,7 +34,7 @@ jobs:
 
     - name: Install Dependencies
       run: |
-        installer/omnisharp-manager.sh -6 -l $HOME/.omnisharp/omnisharp-roslyn
+        installer/omnisharp-manager.sh -l $HOME/.omnisharp/omnisharp-roslyn
         git clone https://github.com/junegunn/vader.vim.git $GITHUB_WORKSPACE/../vader.vim
 
     - name: Run Test
