@@ -17,7 +17,8 @@ function! OmniSharp#GetHost(...) abort
     " { 'sln_or_dir': '/path/to/solution_or_dir', 'initialized': 1 }
     let host = getbufvar(bufnr, 'OmniSharp_host', {})
     if get(host, 'sln_or_dir', '') ==# ''
-      let host.sln_or_dir = OmniSharp#FindSolutionOrDir(1, bufnr)
+      " Background requests should not prompt for a solution.
+      let host.sln_or_dir = OmniSharp#FindSolutionOrDir(0, bufnr)
       let host.initialized = 0
       call setbufvar(bufnr, 'OmniSharp_host', host)
     endif
@@ -74,7 +75,7 @@ function! OmniSharp#IsServerRunning(...) abort
     let sln_or_dir = opts.sln_or_dir
   else
     let bufnr = get(opts, 'bufnum', bufnr('%'))
-    let sln_or_dir = OmniSharp#FindSolutionOrDir(1, bufnr)
+    let sln_or_dir = OmniSharp#FindSolutionOrDir(!g:OmniSharp_server_stdio, bufnr)
   endif
   if empty(sln_or_dir)
     return 0
